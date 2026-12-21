@@ -1,0 +1,41 @@
+<section class="access">
+  <div class="w-full max-w-lg rounded-xl border border-slate-200 bg-white p-6 shadow-lg hover:shadow-xl transition-all">
+    <div class="mb-5 text-center">
+      <h3 class="text-2xl font-bold text-slate-900">Create a student account</h3>
+      <p class="text-sm text-slate-500">Faculty accounts are provided by your campus administrator.</p>
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate class="space-y-4">
+      <div>
+        <label class="mb-1 block text-sm font-medium text-slate-700" for="register-name">Full Name</label>
+        <input id="register-name" autocomplete="name" formControlName="name" placeholder="Enter full name" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all" />
+        <small class="block mt-1 text-red-700" *ngIf="registerForm.controls.name.touched && registerForm.controls.name.invalid">Enter a name with at least two non-space characters.</small>
+      </div>
+
+      <div>
+        <label class="mb-1 block text-sm font-medium text-slate-700" for="register-email" for="login-email">Email</label>
+        <input type="email" id="register-email" autocomplete="email" formControlName="email" placeholder="example@college.edu" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all" />
+        <small class="block mt-1 text-red-700" *ngIf="registerForm.controls.email.touched && registerForm.controls.email.invalid">Enter a valid email address.</small>
+      </div>
+
+      <div>
+        <label class="mb-1 block text-sm font-medium text-slate-700" for="register-password" for="login-password">Password</label>
+        <input [type]="reveal ? 'text' : 'password'" id="register-password" autocomplete="new-password" formControlName="password" placeholder="8 or more characters" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all" />
+        <button class="reveal" type="button" (click)="reveal=!reveal">{{reveal ? 'Hide password' : 'Show password'}}</button>
+        <small class="block mt-1 text-red-700" *ngIf="registerForm.controls.password.touched && registerForm.controls.password.invalid">Use at least 8 characters and at most 72 UTF-8 bytes.</small>
+      </div>
+
+      <p role="status" *ngIf="message" class="text-xs" [class.text-emerald-600]="message.includes('successful')" [class.text-red-600]="!message.includes('successful')">{{ message }}</p>
+      <p *ngIf="helpText" class="text-xs text-amber-700">{{ helpText }}</p>
+
+      <button type="submit" [disabled]="submitting" class="w-full rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-lg hover:bg-blue-700 hover:shadow-xl transition-all">
+        {{ submitting ? 'Creating account...' : 'Create Account' }}
+      </button>
+    </form>
+
+    <div class="mt-4 text-center text-sm text-slate-500">
+      Already have an account?
+      <a routerLink="/auth/login" class="font-medium text-blue-600 hover:text-blue-700 transition-all">Login</a>
+    </div>
+  </div>
+</section>

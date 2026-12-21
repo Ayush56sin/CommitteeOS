@@ -1,0 +1,307 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+@import "@fontsource-variable/nunito/index.css";
+@import "tailwindcss";
+@source "./**/*.{html,ts}";
+
+:root {
+  --color-primary: #2563eb;
+  --color-dark: #1e293b;
+  --color-accent: #22c55e;
+  --color-surface: #f8fafc;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #f3f4f6;
+  color: #1e293b;
+}
+
+.material-icons {
+  font-size: 20px;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.workspace-panel {
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  background: #ffffff;
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.06);
+  padding: 1rem;
+}
+
+.workspace-panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.workspace-panel-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: #1e293b;
+}
+
+.workspace-panel-subtitle {
+  margin: 0.3rem 0 0;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+.workspace-form-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.workspace-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #334155;
+}
+
+.workspace-input,
+.workspace-select,
+.workspace-textarea {
+  width: 100%;
+  border: 1px solid #dbe3ef;
+  border-radius: 0.75rem;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  padding: 0.62rem 0.75rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.workspace-input:focus,
+.workspace-select:focus,
+.workspace-textarea:focus {
+  outline: none;
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
+  background: #ffffff;
+}
+
+.workspace-textarea {
+  min-height: 6.25rem;
+  resize: vertical;
+}
+
+.workspace-helper-text {
+  margin-top: 0.3rem;
+  font-size: 0.74rem;
+  color: #64748b;
+}
+
+.workspace-error {
+  border: 1px solid #fecdd3;
+  border-radius: 0.75rem;
+  background: #fff1f2;
+  color: #be123c;
+  font-size: 0.84rem;
+  font-weight: 500;
+  margin: 0.9rem 0 0;
+  padding: 0.62rem 0.75rem;
+}
+
+.workspace-action-row {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.workspace-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  border: 0;
+  background: #2563eb;
+  color: #ffffff;
+  padding: 0.58rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.workspace-btn-primary:hover {
+  color: #ffffff;
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+
+.workspace-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  border: 1px solid #d1dbe8;
+  background: #ffffff;
+  color: #475569;
+  padding: 0.58rem 0.95rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.workspace-btn-secondary:hover {
+  color: #334155;
+  background: #f8fafc;
+}
+
+.page-header-title {
+  margin: 0;
+  font-size: clamp(1.48rem, 1.36rem + 0.55vw, 1.92rem);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.page-header-subtitle {
+  margin: 0.42rem 0 0;
+  font-size: clamp(0.88rem, 0.84rem + 0.18vw, 0.99rem);
+  line-height: 1.5;
+  color: #64748b;
+  max-width: 62ch;
+}
+
+.panel-title {
+  margin: 0;
+  font-size: clamp(1.08rem, 1.02rem + 0.24vw, 1.2rem);
+  line-height: 1.26;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+@media (min-width: 768px) {
+  .workspace-panel {
+    padding: 1.15rem;
+  }
+
+  .workspace-form-grid.two-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workspace-form-grid.three-col {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639.98px) {
+  .page-header-subtitle {
+    max-width: 100%;
+  }
+}
+
+/* Shared campus identity */
+:root {--color-blue-600:#165342;--color-blue-700:#113d32;--color-blue-800:#123e35;--color-blue-50:#e9f3ed;--color-blue-100:#d6e9de;--color-blue-500:#237259}
+body{font-family:Inter,Arial,sans-serif}
+:focus-visible{outline:3px solid #bc691b;outline-offset:4px}
+nav:has(.campus-nav){background:#100d22;border-color:#ffffff14}
+.campus-nav,.campus-nav div,.campus-logo{display:flex;align-items:center}
+.campus-nav{max-width:1510px;height:64px;margin:auto;justify-content:space-between;padding:0 6%;color:white;font-family:"Nunito Variable",sans-serif}
+.campus-nav div{gap:26px}
+.campus-nav a{color:inherit;font-size:14px;font-weight:600;text-decoration:none}
+.campus-nav a:hover{color:#ffa878}
+.campus-nav .campus-logo{gap:10px;font-size:22px;font-weight:800;letter-spacing:-.055em}
+.campus-nav a.join{background:#ff9669;color:#261336;padding:11px 18px;border-radius:99px}
+.campus-nav a.join:hover{background:#ffb494}
+main:has(.access){background:radial-gradient(circle at 25% 60%,#344880,transparent 50%),#100d22;display:grid;align-items:center;min-height:calc(100vh - 78px)}
+.access{margin:auto;max-width:1010px;width:100%;display:grid;grid-template-columns:1fr 1fr;border-radius:22px;border:1px solid #dae1d8;overflow:hidden;background:white;box-shadow:0 16px 50px #1239270c}
+.access::before{content:'';background:url('/star.png') center / 83% auto no-repeat,linear-gradient(140deg,#2a185b,#923989)}
+.access>div{max-width:none;padding:clamp(24px,4vw,58px);box-shadow:none!important;border:none}
+.access h3{font:1000 36px/1.05 'Nunito Variable',sans-serif;letter-spacing:-.04em;color:#251546;margin-bottom:12px}
+.access input,.access button[type=submit]{min-height:46px;border-radius:9px}
+.access button[type=submit]{background:#643aca;cursor:pointer;box-shadow:0 4px #47288e;border-radius:40px}
+.access .reveal{font-size:12px;font-weight:600;color:#165342;margin-top:6px;cursor:pointer}
+.access a{color:#124b3c;text-decoration:underline}
+.dashboard-system>header{background:#faf9f3;border-color:#d2decf;box-shadow:none}
+.dashboard-system>header h2,.page-header-title{font-family:Georgia,serif;color:#123e35;font-weight:500}
+@media(max-width:930px){.campus-nav .links{display:none}.campus-nav{padding:0 5%}}
+@media(max-width:720px){.access{display:block}.access::before{display:block;height:135px;background-position:center;background-size:125px,cover}.campus-nav .campus-logo{font-size:18px;gap:6px}.campus-logo img{width:27px}.campus-nav div{gap:12px}.campus-nav a{font-size:13px}.campus-nav a.join{padding:9px 11px}}
+@media(max-width:360px){.campus-nav a.join{display:none}}
+@media print{app-header,app-role-workspace,app-footer{display:none!important}main{padding:0!important;min-height:0!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.campus-nav .campus-logo b{color:#ff9669}
+.campus-nav .campus-logo{font-weight:1000;font-size:clamp(18px,2vw,25px)}
+.campus-nav div a{font-weight:850}
+.access,.student-space{font-family:'Nunito Variable',sans-serif}
+.access .reveal,.access a{color:#6334ad;font-weight:850}
+.access input:focus{outline:2px solid #8556d9}
+.student-space{
+  --color-blue-50:#f2edff;--color-blue-100:#e8dfff;--color-blue-500:#8555d9;
+  --color-blue-600:#643aca;--color-blue-700:#5330ae;--color-blue-800:#412184;
+  background:#f5f2ff;color:#201937
+}
+.student-space app-role-workspace aside{background:#fff;border-color:#e0d8f6}
+.student-space app-role-workspace .workspace-link-active{background:#eee7ff;color:#4d2a9b!important;border-color:#7651e5!important;box-shadow:none}
+.student-space .workspace-link-active .material-icons{color:#6531b4}
+.student-space .dashboard-system>header.student-welcome{
+  position:relative;isolation:isolate;overflow:hidden;color:#fff;border-radius:28px;
+  background:radial-gradient(ellipse at 15% 130%,#187789,transparent 58%),radial-gradient(circle at 88% 40%,#963a92,transparent 43%),#190f37;
+  padding:clamp(23px,3vw,50px);display:flex;align-items:center;justify-content:space-between;gap:16px
+}
+.student-welcome>div{min-width:0;overflow-wrap:anywhere}
+.student-welcome small{color:#8af2df;letter-spacing:.15em;font-weight:950}
+.student-welcome h1,.student-space .page-header-title{font:1000 clamp(32px,3.8vw,62px)/1.08 'Nunito Variable',sans-serif;letter-spacing:-.045em;margin:7px 0 12px}
+.student-space .page-header-title{color:#2b1958;font-size:32px}
+.student-welcome p{font-size:17px;font-weight:650}
+.student-welcome img{width:24%;max-width:210px;transform:rotate(7deg);transition:transform .25s}
+.student-welcome:hover img{transform:rotate(-6deg) translateY(-5px)}
+.student-jumps{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.student-jumps a{font-size:14px;font-weight:950;background:#ff9b72;color:#25163f;border-radius:100px;padding:11px 18px;text-decoration:none;transition:transform .2s}
+.student-jumps a:nth-child(2){background:#85f0dc}
+.student-jumps a:nth-child(3){background:#ffda77}
+.student-jumps a:hover{transform:translateY(-3px)}
+.student-space app-stat-card>button,.student-space :is(.event-card,.committee-card,.workspace-panel){
+  border-radius:22px;border:1px solid #e1d8f5;box-shadow:0 5px 0 #3821670c
+}
+.student-space app-stat-card>button{background:#ffe6c6;height:100%;border:none}
+.student-space app-stat-card:nth-child(2)>button{background:#c9f7ec}
+.student-space app-stat-card:nth-child(3)>button{background:#e5dbff}
+.student-space app-stat-card:nth-child(4)>button{background:#ffdaeb}
+.student-space app-stat-card>button p{color:#352957}
+.student-space :is(.event-card,.committee-card){border-top:6px solid #865be7}
+.student-space :is(.event-card,.committee-card):nth-child(3n+2){border-top-color:#ff8965}
+.student-space :is(.event-card,.committee-card):nth-child(3n+3){border-top-color:#29bca8}
+.student-space .workspace-btn-primary{background:#6236c5;color:white;border-radius:30px}
+@media(max-width:1100px){.student-welcome img{width:115px}.student-welcome p{font-size:15px}}
+@media(max-width:600px){.student-welcome img{position:absolute;right:14px;top:10px;width:70px}.student-welcome h1{padding-right:60px;font-size:28px}.student-jumps a{padding:10px 13px}.student-space main{padding-inline:14px}.student-space .dashboard-system>header.student-welcome{padding:20px}}
+
+.student-space .event-shuffle{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;color:white;background:radial-gradient(circle at 75% 120%,#943b94,transparent 55%),linear-gradient(115deg,#2a1453,#165775);padding:26px;border-radius:24px}
+.event-shuffle h3{font-size:26px;font-weight:950;letter-spacing:-.035em;margin:4px 0}
+.event-shuffle small{color:#8ef6e8;font-weight:950;letter-spacing:.13em}
+.event-shuffle .student-jumps{margin:0}
+.event-shuffle button{background:#ffce75;color:#2e1644;border-radius:50px;padding:12px 22px;font-weight:950;cursor:pointer;box-shadow:0 5px #c57548;transition:transform .2s}
+.event-shuffle button:hover{transform:rotate(-3deg)}
+.event-shuffle button:active{transform:translateY(3px)}
+.student-space .request-tile{background:#dcfaf0;border-color:#a4ead5;border-radius:18px}
+.student-space .request-tile[data-review="PENDING"]{background:#fff3d8;border-color:#ffdc99}
+.student-space .request-tile[data-review="REJECTED"]{background:#ffe9f1;border-color:#ffb6cf}
+.student-space .request-tile p{color:#342852}
+.student-space .request-tile:hover{box-shadow:0 5px 0 #42247316}
+@media(max-width:767px){.student-space main{padding-top:150px}}

@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://committees-management-system.onrender.com/api/:path*" },
+    { "source": "/uploads/:path*", "destination": "https://committees-management-system.onrender.com/uploads/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
