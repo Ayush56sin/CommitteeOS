@@ -1,0 +1,40 @@
+name: Pilot container
+on:
+  push:
+    branches: [main]
+    paths: ['deploy/**', 'render.yaml', '.dockerignore', '.github/workflows/pilot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the combined web and API image
+        run: docker build -f deploy/Pilot.Dockerfile -t pilot .
+      - name: Test first startup and restart on a disposable database
+        run: |
+          docker network create campus
+          docker run -d --name db --network campus -e POSTGRES_PASSWORD=disposable postgres:17
+          export PILOT_ADMIN_PASSWORD="$(openssl rand -hex 20)"
+          export JWT_SECRET="$(openssl rand -hex 32)"
+          for attempt in {1..30}; do
+            docker exec db pg_isready -U postgres && break
+            sleep 2
+          done
+          docker run -d --name app --network campus --memory=512m -p 127.0.0.1:10000:10000 \
+            -e PGHOST=db -e PGUSER=postgres -e PGDATABASE=postgres -e PGPASSWORD=disposable \
+            -e JWT_SECRET -e PILOT_ADMIN_PASSWORD pilot
+          trap 'docker logs app' ERR
+          for boot in 1 2; do
+            curl --retry 25 --retry-delay 3 --retry-all-errors -fsS http://localhost:10000/ready
+            curl -fsS http://localhost:10000/student/profile | grep -q '<app-root'
+            curl -fsS http://localhost:10000/api/committees | grep -q 'Green Campus'
+            curl -fsS -H 'Content-Type: application/json' -H 'Origin: http://localhost:10000' \
+              -d "{\"email\":\"admin@committeeos.example\",\"password\":\"$PILOT_ADMIN_PASSWORD\"}" \
+              http://localhost:10000/api/auth/login | grep -q '"token"'
+            test "$(docker exec db psql -U postgres -Atc 'SELECT count(*) FROM committee')" = 3
+            if [ "$boot" = 1 ]; then docker restart app; fi
+          done

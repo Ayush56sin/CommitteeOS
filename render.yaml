@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: committeeos-pilot
+    runtime: docker
+    dockerfilePath: ./deploy/Pilot.Dockerfile
+    region: singapore
+    plan: free
+    autoDeploy: false
+    healthCheckPath: /ready
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PILOT_ADMIN_PASSWORD
+        generateValue: true
+      - key: PGHOST
+        fromDatabase:
+          name: committeeos-pilot-db
+          property: host
+      - key: PGUSER
+        fromDatabase:
+          name: committeeos-pilot-db
+          property: user
+      - key: PGPASSWORD
+        fromDatabase:
+          name: committeeos-pilot-db
+          property: password
+      - key: PGDATABASE
+        fromDatabase:
+          name: committeeos-pilot-db
+          property: database
+databases:
+  - name: committeeos-pilot-db
+    region: singapore
+    plan: free
+    postgresMajorVersion: "17"
+    ipAllowList: []
