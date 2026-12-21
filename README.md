@@ -69,6 +69,8 @@ Visit [localhost:4300](http://localhost:4300), register a student and sign in. N
 
 ## Tests and deployment
 
+For a temporary college trial, follow the [pilot guide](docs/PILOT.md). It covers the administrator login, test workflow and free hosting limits.
+
 - **API** — Set up a [separate test database](docs/DATABASE_SETUP.md#integration-tests), then run `.\mvnw.cmd verify`.
 - **Web** — Run [headless tests and a production build](committee-management/README.md#verification).
 - **Release** — Read the [deployment and rollback checklist](docs/RELEASE.md). Configure production secrets, origins, media storage and backups before onboarding students.
