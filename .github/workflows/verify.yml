@@ -26,7 +26,7 @@ jobs:
           java-version: '25'
           cache: maven
       - run: PGPASSWORD="$DB_PASSWORD" psql -h localhost -U postgres -d committees_test -1 -v ON_ERROR_STOP=1 -f database/baseline.sql
-      - run: JWT_SECRET="$(openssl rand -hex 32)" bash mvnw -B -ntp verify
+      - run: JWT_SECRET="$(openssl rand -hex 32)" ./mvnw -B -ntp verify
   web:
     runs-on: ubuntu-latest
     defaults:
